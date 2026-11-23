@@ -1,0 +1,41 @@
+{
+  "source_sha256": "92d25eabea1cc5cd47877491b6dab492abdd77ebd4472905bc7abac39e25b596",
+  "sheets": [
+    {
+      "sheet_id": "S-01",
+      "layout": "Model",
+      "paper": "ISO full bleed A3 (420.00 x 297.00 毫米)",
+      "paper_mm": [
+        420,
+        297
+      ],
+      "orientation": "Landscape",
+      "scale": "1=100",
+      "style": "monochrome.ctb",
+      "window": [
+        1000,
+        2000,
+        43000,
+        31700
+      ]
+    },
+    {
+      "sheet_id": "S-02",
+      "layout": "Model",
+      "paper": "ISO full bleed A3 (420.00 x 297.00 毫米)",
+      "paper_mm": [
+        420,
+        297
+      ],
+      "orientation": "Landscape",
+      "scale": "1=100",
+      "style": "monochrome.ctb",
+      "window": [
+        48000,
+        2000,
+        90000,
+        31700
+      ]
+    }
+  ]
+}

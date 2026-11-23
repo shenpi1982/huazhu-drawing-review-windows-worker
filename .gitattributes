@@ -1,0 +1,2 @@
+# Preserve the exact bytes listed in the offline handoff SHA256SUMS on every OS.
+* -text

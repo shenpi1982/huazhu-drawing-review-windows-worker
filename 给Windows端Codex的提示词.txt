@@ -1,0 +1,9 @@
+你在有 AutoCAD 的 Windows 校审工作机上工作。请从本包安装并验收华筑施工图校审 A 版工作机。请直接执行本机能做的操作，完成后给我验收结果。当前授权为本机准备和隔离验证。若我已另外明确授权正式接单，再接入运营站 https://design.huazhuxs.cn:8443 。
+
+1. 把本包解压到独立程序目录。该目录应直接包含 services、skills、wheelhouse、requirements-win-py312.lock 和 tools。在 PowerShell 中运行 tools/verify-package.ps1，检查每个文件的 SHA-256。
+2. 核实将来运行工作机的 Windows 账户可用 x64 Python 3.12、已授权的 AutoCAD Core Console（accoreconsole.exe）及已登录的 Codex CLI（codex.exe）。沿用本机已有软件，记录实际路径。执行 services/ai-review-worker/setup.ps1，使用 -Python 显式传入该 Python 的完整路径。从 wheelhouse 离线安装依赖后，用新建的 .worker-env 解释器验证，保留旧工作机及已安装的其他 skill。
+3. 从解压根目录执行 .\.worker-env\Scripts\python.exe -X utf8 -B -m unittest discover -s .\services\ai-review-worker\tests 。再执行 .\.worker-env\Scripts\python.exe -X utf8 -B .\tools\check-native-cad.py --console "实际的accoreconsole.exe完整路径" 。该脚本使用包内的合成模型图框 DWG，通过正式工作机入口原生读图、打印两张 A3、生成意见书和带云线图纸，保留结果供查看。打开标注 PDF，检查中文意见、云线和箭头，核对输出的两个原始页号。
+4. 按现场惯例选择独立任务目录，核实运行账户对其有读写权限。专用环境变量 DRAWING_REVIEW_WORKER_TOKEN 由现场安全配置提供，与 Mac 网站端相同。只核实凭据是否配置；不要在回复或脚本中记录真实令牌。本机使用随包的 skills/construction-drawing-review。
+5. 工作机只领 villa-ai-review-drawings-v2。准备好使用 services/ai-review-worker/start-worker.ps1 的命令，显式指定 -Site、-WorkRoot、-CoreConsole 和 -CodexExecutable。-Once 会真实领取一单；隔离测试用第 3 步。已获正式接单授权且网站 v2 就绪时，沿用现有服务或任务计划方式运行本工作机，确保同一实例仅启动一次；保留仍处理 v1 的程序。
+6. 与网站端用获准的测试项目联调。核对普通 DWG／可读天正 DWG、原生打印、网页全部可读图页、共同意见、双击显示云线与短引线文字及 PDF 下载。缺少资料、未绑定外参或专业对象无法可靠读取时，写短意见并继续完成可读范围。有图面定位时在图旁标全文，必要时自动缩字；新意见箭头落在读图确认的构件或标注上。
+7. 回复程序目录、任务目录、工作机账户、Python／AutoCAD／Codex 路径、本地验证结果和样件路径。分别写明是否已连上网站、是否已启动正式接单。若缺软件或登录，列出具体阻塞及其余已验项目。

@@ -1,0 +1,10 @@
+华筑施工图校审 · Windows 工作机交付
+协议  villa-ai-review-drawings-v2
+功能提交  c9e07dcd96aa5ad47a00bec812800c716c523ce9
+网站地址  https://design.huazhuxs.cn:8443
+本机条件  Windows x64，Python 3.12 x64，已授权的 AutoCAD Core Console，工作机账户已登录的 Codex CLI。
+解压到新目录，把“给Windows端Codex的提示词.txt”全文发给这台工作机的 Codex。
+services/ai-review-worker 为工作机程序及安装、启动脚本。skills/construction-drawing-review 为工作机自带的施工图校审 skill。wheelhouse 中的 17 个 wheel 对应 requirements-win-py312.lock。
+tools/check-native-cad.py 使用 sample 下的合成 DWG 和两条冻结图框记录，从真实工作机入口执行 Core Console 打印与带云线 PDF 测试。样件与固定测试意见不含客户项目。测试采用本地传输替身，执行时无需网站令牌或真实任务。
+启用正式接单时，同一台工作机由一个 v2 进程领取任务。停止该 v2 实例可停止新领取；优先让在途任务完成。现场原有 v1 程序可继续处理历史任务。
+
