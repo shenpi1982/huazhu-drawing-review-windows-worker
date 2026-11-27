@@ -17,6 +17,7 @@ args=parser.parse_args()
 source=root/"sample/model.dwg"
 frames=json.loads((root/"sample/model-sheets.json").read_text(encoding="utf-8-sig"))
 assert sha(source)==frames["source_sha256"], "合成 DWG 与两个图框版本不符"
+assert any(s.get("style") for s in frames["sheets"]) and any(s.get("style","")=="" for s in frames["sheets"]), "样件图框须同时覆盖有打印样式与无打印样式"
 run=Path(tempfile.mkdtemp(prefix="huazhu-cad-check-"))
 print("验收目录",run,flush=True)
 title="校验图号、云线与引线的打印位置。"

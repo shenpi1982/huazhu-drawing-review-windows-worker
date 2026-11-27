@@ -229,7 +229,7 @@ def build_plot(sheet,layouts,dest):
         if not str(style).lower().endswith((".ctb",".stb")):raise ReviewError("无效打印样式")
         lines.extend(["_Yes",prompt(style)])
     else:
-        lines.append("_No")
+        lines.extend(["_No","."])
     lines.extend(["_Yes","_As"] if model else ["_Yes","_No","_No","_No"])
     lines.extend([lisp_string(dest),"_No","_Yes"])
     return lines

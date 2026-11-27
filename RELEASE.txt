@@ -1,10 +1,16 @@
-华筑施工图校审 · Windows 工作机交付
+华筑施工图校审 · Windows 工作机交付（无打印样式修复版）
+版本标识  A-20261127
 协议  villa-ai-review-drawings-v2
-功能提交  c9e07dcd96aa5ad47a00bec812800c716c523ce9
+修复提交  2578e118c882caba9e7bb1790ac32ffe7d66d451
 网站地址  https://design.huazhuxs.cn:8443
 本机条件  Windows x64，Python 3.12 x64，已授权的 AutoCAD Core Console，工作机账户已登录的 Codex CLI。
+
+本次更新内容：
+1. 修复 skills/construction-drawing-review/scripts/_review_cad.py 中 build_plot() 在 style=="" 时仅输出 "_No" 导致 AutoCAD 在“输入打印样式表名称或 [?] (输入 . 表示无) <>:”处吞掉后续参数的问题，现统一输出 ["_No", "."]（同时覆盖模型空间与纸空间布局）。
+2. 新增 skills/construction-drawing-review/scripts/tests/test_cad.py 单元测试（覆盖模型/纸空间与有/无样式 4 种组合及非法样式拦截）。
+3. 更新 sample/model-sheets.json 与 tools/check-native-cad.py，使 S-01 使用 monochrome.ctb、S-02 使用 style=""，真机验收同步覆盖无样式表分支。
+
 解压到新目录，把“给Windows端Codex的提示词.txt”全文发给这台工作机的 Codex。
 services/ai-review-worker 为工作机程序及安装、启动脚本。skills/construction-drawing-review 为工作机自带的施工图校审 skill。wheelhouse 中的 17 个 wheel 对应 requirements-win-py312.lock。
 tools/check-native-cad.py 使用 sample 下的合成 DWG 和两条冻结图框记录，从真实工作机入口执行 Core Console 打印与带云线 PDF 测试。样件与固定测试意见不含客户项目。测试采用本地传输替身，执行时无需网站令牌或真实任务。
 启用正式接单时，同一台工作机由一个 v2 进程领取任务。停止该 v2 实例可停止新领取；优先让在途任务完成。现场原有 v1 程序可继续处理历史任务。
-
